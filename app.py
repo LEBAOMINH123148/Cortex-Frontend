@@ -64,7 +64,23 @@ if uploaded_file:
                             if response.status_code == 200:
                                 result = response.json()
                                 st.success("Search completed!")
-                                st.write(result.get("insights", "No results found."))
+                                
+                                # Đọc dữ liệu từ key "results" cho khớp với Backend
+                                matches = result.get("results", [])
+                                
+                                if matches:
+                                    st.subheader("💡 Kết quả tìm kiếm:")
+                                    for match in matches:
+                                        start_time = match.get('start', 0)
+                                        end_time = match.get('end', 0)
+                                        text_content = match.get('text', '')
+                                        score = match.get('score', 0)
+                                        
+                                        st.markdown(f"**⏱ {start_time:.2f}s - {end_time:.2f}s**")
+                                        st.write(f"📝 {text_content} *(Độ khớp: {score:.2f})*")
+                                        st.markdown("---")
+                                else:
+                                    st.info("No results found in this file.")
                             else:
                                 st.error(f"Error from server (Status Code: {response.status_code})")
                                 st.write(response.text)
