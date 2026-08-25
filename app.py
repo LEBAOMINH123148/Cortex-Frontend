@@ -4,11 +4,6 @@ import requests
 # Config
 st.set_page_config(page_title="Cortex Search", page_icon="🧠", layout="centered")
 
-# URL Backend (Ngrok)
-st.sidebar.header("⚙️ Backend Config")
-api_url = st.sidebar.text_input("Enter Kaggle API URL (ngrok):", value="https://xyz.ngrok-free.app/process_file")
-st.sidebar.info("📌 Note: Update ngrok URL every time you run Kaggle.")
-
 # Title centered
 st.markdown("<h1 style='text-align: center;'>Welcome to <span style='color: red;'>Cortex</span></h1>", unsafe_allow_html=True)
 
