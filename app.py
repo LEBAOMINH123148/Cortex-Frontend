@@ -38,7 +38,7 @@ if uploaded_file:
         if submit_button:
             if Vquery or Aquery:
                 # Check API URL
-                if "https://agony-joylessly-senorita.ngrok-free.dev/process_file" in api_url or not api_url:
+                if not api_url:
                     st.error("API error")
                 else:
                     with st.spinner("Sending data to Kaggle for search..."):
