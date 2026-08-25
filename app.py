@@ -38,8 +38,8 @@ if uploaded_file:
         if submit_button:
             if Vquery or Aquery:
                 # Check API URL
-                if "xyz.ngrok-free.app" in api_url or not api_url:
-                    st.error("⚠️ Please update the actual Kaggle API URL in the left sidebar!")
+                if "https://agony-joylessly-senorita.ngrok-free.dev/process_file" in api_url or not api_url:
+                    st.error("API error")
                 else:
                     with st.spinner("Sending data to Kaggle for search..."):
                         try:
@@ -66,7 +66,7 @@ if uploaded_file:
                                 matches = result.get("results", [])
                                 
                                 if matches:
-                                    st.subheader("💡 Kết quả tìm kiếm:")
+                                    st.subheader("RESULT:")
                                     for match in matches:
                                         start_time = match.get('start', 0)
                                         end_time = match.get('end', 0)
@@ -74,7 +74,7 @@ if uploaded_file:
                                         score = match.get('score', 0)
                                         
                                         st.markdown(f"**⏱ {start_time:.2f}s - {end_time:.2f}s**")
-                                        st.write(f"📝 {text_content} *(Độ khớp: {score:.2f})*")
+                                        st.write(f"📝 {text_content} *(Score: {score:.2f})*")
                                         st.markdown("---")
                                 else:
                                     st.info("No results found in this file.")
