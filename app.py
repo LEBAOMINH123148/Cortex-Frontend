@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-api_url = "https://fawn-cuddly-ostrich.ngrok-free.app/process_file"
+api_url = "agony-joylessly-senorita.ngrok-free.dev/process_file"
 
 # Config
 st.set_page_config(page_title="Cortex Search", page_icon="🧠", layout="centered")
