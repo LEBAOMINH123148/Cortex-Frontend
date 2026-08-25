@@ -41,7 +41,7 @@ if uploaded_file:
                 if not api_url:
                     st.error("API error")
                 else:
-                    with st.spinner("Sending data to Kaggle for search..."):
+                    with st.spinner("Searching: "):
                         try:
                             unique_key = f"{uploaded_file.name}_{uploaded_file.size}"
                             filename = uploaded_file.name
